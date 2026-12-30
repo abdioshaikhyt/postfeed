@@ -23,7 +23,7 @@ function PostCard({ title, author, subreddit, createdAt, ups, numComments, thumb
             <div className= {styles['img-container']}>
                 {thumbnail ? <img src={thumbnail} alt={title} loading="lazy" className={styles.thumbnail}/> : <FiImage aria-hidden="true" className={styles['FI-Image']}></FiImage>}
             </div>
-            <div>
+            <div className={styles.content}>
                 <p className={styles.metadata}>{`r/${subreddit} · u/${author} · ${createdAt}`}</p>
                 <h3>{title}</h3>
                 <p className={styles.comments}><span><FiMessageSquare aria-hidden="true"></FiMessageSquare></span> {numComments === 1 ? `${formatUps(numComments)} comment`: `${formatUps(numComments)} comments` }</p>
